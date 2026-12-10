@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a_n x^n\\in\\mathbb Z[[x]]$",
+      "id": "integer-coefficient-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a_n x^n\\in\\mathbb Z[[x]]$ satisfy $A(0)=1$",
+      "id": "constant-coefficient-one",
+      "lean_fragment": "PowerSeries.constantCoeff A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A\\!\\left(\\frac{x}{A(x)}\\right)=\\theta_3(x)=1+2\\sum_{m\\ge 1}x^{m^2}.\n$$\nThe quotient $x/A(x)$ means $x$ times the formal multiplicative inverse of $A(x)$. It has zero constant term, so the substitution is formal.",
+      "id": "formal-quotient-composition",
+      "lean_fragment": "A.subst (PowerSeries.X * PowerSeries.invOfUnit A 1) = a378580Theta →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\theta_3(x)=1+2\\sum_{m\\ge 1}x^{m^2}.",
+      "id": "theta-series",
+      "lean_fragment": "exact PowerSeries.mk fun n => if n = 0 then 1 else if IsSquare n then 2 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, $a_n\\equiv 2\\pmod{4}$",
+      "id": "all-positive-indices",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n      (PowerSeries.coeff n A % 4 = 2 ↔ IsSquare n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a_n\\equiv 2\\pmod{4}$ if and only if $n$ is a perfect square",
+      "id": "square-residue-two",
+      "lean_fragment": "(PowerSeries.coeff n A % 4 = 2 ↔ IsSquare n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a_n\\equiv 0\\pmod{4}$ if and only if $n$ is not a perfect square.",
+      "id": "nonsquare-residue-zero",
+      "lean_fragment": "(PowerSeries.coeff n A % 4 = 0 ↔ ¬ IsSquare n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fc774f078cf97bdde2239edb737f7ae64d7382a0",
+  "reading": {
+    "en": {
+      "contribution": "The target states both residue classes as biconditionals for every positive index of the normalized quotient solution. The pinned quotient uniqueness theorem and residue theorem give the affirmative answer.",
+      "credit": "Paul D. Hanna is credited for OEIS A378580, whose AUTHOR line dates the entry to 8 January 2025. The dated OEIS comment credits Dev D. Goyal’s 2026 proof note for the full residue result. The cited Lean formalization is from TrureTuring.",
+      "motivation": "The quotient equation defines a formal integer sequence from the theta series. Hanna asks whether the square support of the theta series determines the residues of every positive-degree coefficient of this implicitly defined sequence.",
+      "statement": "Prove or disprove the following claim for the series $A(x)$ specified below. For every positive integer $n$, $a_n\\equiv 2\\pmod{4}$ if and only if $n$ is a perfect square, and $a_n\\equiv 0\\pmod{4}$ if and only if $n$ is not a perfect square.",
+      "title": "Hanna’s modulo-four conjecture for the quotient-composition series (OEIS A378580)"
+    },
+    "zh": {
+      "contribution": "目标对归一化商复合解的每个正下标陈述两个余数充要条件。固定版本的商复合唯一性定理和余数定理覆盖整个命题。",
+      "credit": "原猜想归于 Paul D. Hanna，OEIS A378580 的 AUTHOR 栏将条目日期记为 2025 年 1 月 8 日。OEIS 的署名评论将余数结论归于 Dev D. Goyal 的 2026 年证明短文。所引 Lean 形式化来自 TrureTuring。",
+      "motivation": "商复合方程由 theta 级数隐式定义一个整数形式幂级数。Hanna 问下标是否为完全平方数能否决定这个级数各正次数系数的模四余数。",
+      "statement": "证明或否证下述关于下方所定义级数 $A(x)$ 的断言。对每个正整数 $n$，$a_n\\equiv 2\\pmod{4}$ 当且仅当 $n$ 是完全平方数，且 $a_n\\equiv 0\\pmod{4}$ 当且仅当 $n$ 不是完全平方数。",
+      "title": "Hanna 的商复合级数模四猜想（OEIS A378580）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114654-42B4-oeis-a378580-quotient-theta-composition-mod-four",
+  "review_scope": {
+    "boundary_cases": "The constant term of A and of theta is one. Multiplication by X makes the inner argument have zero constant coefficient. The residue claim starts at n = 1.",
+    "correspondence": {
+      "conclusion": "At every positive n, a_n is congruent to 2 modulo 4 exactly at squares and congruent to 0 exactly at nonsquares. The first equivalence and distinctness of residues 2 and 0 justify the reverse direction for zero.",
+      "correspondence": "The publication response preserves the decoded manuscript formulas. Lean expresses their integer coefficient, constant term, substitution, square predicate and remainder meanings directly. Pinned generating_unique transfers the claim for generatingSeries to each admissible A.",
+      "definitions": "A is an integer formal power series with coefficients a_n. The inner quotient is X times the formal inverse of A. The right-hand side is theta_3, with coefficients 1 at zero, 2 at positive squares, and 0 elsewhere.",
+      "hypotheses": "The quantified series has constant coefficient one and satisfies the formal quotient composition. The coefficient claims range over strictly positive natural indices.",
+      "reviewer": "site-review-OTeYGOKDPQW-42SZWzemcKacMUrJrI_kUvu1dm2u0E0",
+      "scope": "The target covers the entire positive-index A378580 residue conjecture. COMMENTS item 2 poses the separate analytic convergence-radius question. The product composition of A378581 defines a different series.",
+      "source_statement": "A378580 COMMENTS item 1 states the residue conjecture at every n > 0. The entry name and FORMULA (1) identify A by the quotient equation, and EXAMPLE supplies the normalization."
+    },
+    "dependencies": "Target.lean imports only Mathlib. The candidate solution uses the fixed shared theta coefficient lemma and the quotient module’s generating_unique and hanna_conjecture.",
+    "domains": "The ambient ring is ℤ[[x]], degrees are indexed by ℕ, and squarehood is on the natural index. Both remainder values use modulus 4 over ℤ.",
+    "nonvacuity": "At the fixed revision, generating_equation exhibits an integer formal series satisfying both premises, and generating_unique identifies every admissible series with it.",
+    "preparer": "site-publication-fc774f078cf97bdde2239edb737f7ae64d7382a0",
+    "reviewer": "site-review-OTeYGOKDPQW-42SZWzemcKacMUrJrI_kUvu1dm2u0E0",
+    "source_sha256": "63b294ffe57e150b2e54e7e4172ee7a993ed0a8d9da7b0aceee6256832274423",
+    "target_digest": "56bba324a06d07aa84538d1607a695843c7ac0df09deb8b3ede86ff78c843817"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A378580, COMMENTS, first item (“Conjecture: for n > 0”). The sequence name and FORMULA (1) give the quotient composition, and EXAMPLE gives the constant term 1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the residue conjecture in OEIS A378580. The entry credits Dev D. Goyal’s 2026 proof note with resolving the full positive-index claim. The pinned TrureTuring declaration proves both residue biconditionals for the unique normalized integer solution of FORMULA (1).",
+    "revision": "fc774f078cf97bdde2239edb737f7ae64d7382a0",
+    "sha256": "63b294ffe57e150b2e54e7e4172ee7a993ed0a8d9da7b0aceee6256832274423"
+  },
+  "source_digest": "63b294ffe57e150b2e54e7e4172ee7a993ed0a8d9da7b0aceee6256832274423",
+  "sources": {
+    "README.md": {
+      "sha256": "63b294ffe57e150b2e54e7e4172ee7a993ed0a8d9da7b0aceee6256832274423"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def a378580Theta : PowerSeries ℤ := by\n  classical\n  exact PowerSeries.mk fun n => if n = 0 then 1 else if IsSquare n then 2 else 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 1 →\n    A.subst (PowerSeries.X * PowerSeries.invOfUnit A 1) = a378580Theta →\n    ∀ n : ℕ, 0 < n →\n      (PowerSeries.coeff n A % 4 = 2 ↔ IsSquare n) ∧\n      (PowerSeries.coeff n A % 4 = 0 ↔ ¬ IsSquare n)\n",
+    "state": "preparing",
+    "target_digest": "56bba324a06d07aa84538d1607a695843c7ac0df09deb8b3ede86ff78c843817"
+  },
+  "target_id": "proposition"
+}

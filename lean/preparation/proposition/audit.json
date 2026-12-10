@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formal expansion includes degree zero. Positivity applies only to the indices of the residue conclusion.",
+      "clause": "integer-coefficient-series",
+      "conclusion": "Both residue assertions concern coefficients of the same A introduced in this domain declaration.",
+      "definitions": "The integer coefficients are indexed by degree, with a_n interpreted as PowerSeries.coeff n A.",
+      "dependencies": "PowerSeries ℤ from Mathlib encodes all sequences of integer coefficients with natural number indices.",
+      "hypotheses": "The integer coefficient ring belongs to the type of A. Constant term one and the quotient equation are separate hypotheses.",
+      "nonvacuity": "Upstream generatingSeries inhabits PowerSeries ℤ and satisfies both selecting hypotheses by generating_equation.",
+      "quantifiers": "The target first binds every A in PowerSeries ℤ. The later antecedents select the series specified in the entry.",
+      "scope_and_credit": "A378580 FORMULA (1) and its preceding expansion identify Hanna’s formal integer series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalized coefficient at degree zero is one, and the residue claim is restricted to positive degrees.",
+      "clause": "constant-coefficient-one",
+      "conclusion": "The residue implications hold for the normalized quotient solution, whose constant coefficient itself is fixed at one.",
+      "definitions": "For a formal power series, A(0) is its degree-zero coefficient, which Lean expresses using constantCoeff.",
+      "dependencies": "The Mathlib inverse invOfUnit with unit 1 corresponds to the formal inverse at this normalization.",
+      "hypotheses": "The source’s A(0)=1 is the explicit first implication premise and furnishes a unit constant coefficient.",
+      "nonvacuity": "The first component of generating_equation at the pinned commit supplies a series with constant coefficient one.",
+      "quantifiers": "The normalization is required of each universally quantified candidate A before the quotient equation is used.",
+      "scope_and_credit": "The frozen assumption agrees with the term 1 in Hanna’s A378580 EXAMPLE, archived HTML line 273.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner argument has zero constant coefficient because of its factor X, which permits formal substitution.",
+      "clause": "formal-quotient-composition",
+      "conclusion": "Having this quotient equation identifies the A to which the positive-index residue assertions apply.",
+      "definitions": "PowerSeries.X stands for x, and X multiplied by invOfUnit A 1 represents x times the formal inverse of A.",
+      "dependencies": "The encoding uses Mathlib substitution and the formal unit inverse for a series of constant coefficient one.",
+      "hypotheses": "The equality of A after substitution with the theta series is the second explicit premise in the target.",
+      "nonvacuity": "The second component of generating_equation exhibits the normalized integer quotient solution, and generating_unique identifies it.",
+      "quantifiers": "Every A satisfying the normalization and this composition equality falls under the coefficient conclusion.",
+      "scope_and_credit": "A378580 FORMULA (1) shows quotient composition. The separately recorded A378581 uses product composition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-degree branch takes precedence over IsSquare, so theta has constant 1 and the square sum starts at one.",
+      "clause": "theta-series",
+      "conclusion": "The theta coefficients specify the right-hand side of the quotient equation. Both residue conclusions refer to the coefficients of A.",
+      "definitions": "The single positive square root m contributes 2 at degree m squared, and other positive degrees have coefficient 0.",
+      "dependencies": "PowerSeries.mk and IsSquare encode the sum coefficientwise. The pinned coeff_thetaSeries gives the same piecewise values.",
+      "hypotheses": "The quotient-substitution premise fixes the right-hand side to a378580Theta with these exact coefficients.",
+      "nonvacuity": "The defined theta series agrees coefficientwise with thetaSeries in the pinned upstream generating_equation.",
+      "quantifiers": "The power series constructor assigns a coefficient to every natural degree, covering the full theta series.",
+      "scope_and_credit": "Hanna’s A378580 entry name and FORMULA (1) supply the same theta expansion as the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero occurs in the definition of A but lies outside the original conjecture on positive indices.",
+      "clause": "all-positive-indices",
+      "conclusion": "Both biconditionals are required at each positive index, without imposing a finite cutoff.",
+      "definitions": "Natural degree indices represent the positive integer indices of the source after imposing 0 < n.",
+      "dependencies": "Lean ℕ and its strict order give the source index domain, and IsSquare tests squareness within that domain.",
+      "hypotheses": "The same n is subject to positivity and is used in the coefficient and square predicate of both clauses.",
+      "nonvacuity": "For example n = 1 meets the index restriction. The theorem hanna_conjecture quantifies over all such indices.",
+      "quantifiers": "For every positive integer means every natural number n with 0 < n, with the binder governing both residue clauses.",
+      "scope_and_credit": "The phrase “for n > 0” occurs in Hanna’s first A378580 COMMENTS item, archived HTML line 200.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first square index is 1. The source’s zero index has coefficient one and is excluded by positivity.",
+      "clause": "square-residue-two",
+      "conclusion": "Coefficient remainder 2 is equivalent to IsSquare n, exactly matching the first biconditional in the source.",
+      "definitions": "For an integer coefficient, having remainder 2 under modulus 4 is congruence to 2 modulo 4.",
+      "dependencies": "The target uses the integer % operation with the positive divisor 4 and Mathlib’s IsSquare on natural indices.",
+      "hypotheses": "The antecedent hypotheses fix the normalized quotient solution and exclude degree zero from the residue assertion.",
+      "nonvacuity": "The source’s displayed example gives a(1)=2, and the upstream theorem covers every positive square index.",
+      "quantifiers": "The biconditional applies to each n under the single positive-index binder and applies in both directions.",
+      "scope_and_credit": "Hanna states the iff in A378580 COMMENTS 1. The fixed quotient hanna_conjecture includes the same direction pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient at degree zero has residue one and is outside both residue biconditionals by 0 < n.",
+      "clause": "nonsquare-residue-zero",
+      "conclusion": "Hanna explicitly gives nonsquare implies divisible by four. A square forces residue two, giving the converse by exclusion.",
+      "definitions": "Remainder zero under modulus four means divisibility by four, and ¬ IsSquare n says the index is nonsquare.",
+      "dependencies": "The two distinct integer residues make the biconditional jointly equivalent to the original two source clauses.",
+      "hypotheses": "The implication from remainder zero to nonsquareness uses the preceding square-residue clause and the distinct residues 0 and 2.",
+      "nonvacuity": "The example at n = 2 gives a(2)=4. The fixed theorem covers all positive nonsquares, regardless of coefficient size.",
+      "quantifiers": "The same positive n is universally bound for the zero-residue biconditional and the preceding square clause.",
+      "scope_and_credit": "This is the nonsquare half of the same A378580 COMMENTS 1 conjecture and shares its original attribution to Hanna.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b69f621194151c11d0e678aa1ca2e101638c04658fb57f16107a49da312ae546",
+  "repository": "lean4human/L4H-20261210-114654-42B4-oeis-a378580-quotient-theta-composition-mod-four",
+  "reviewer_operation": "site-review-OTeYGOKDPQW-42SZWzemcKacMUrJrI_kUvu1dm2u0E0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source name and FORMULA (1) give the full quotient equation and the normalized theta expansion. EXAMPLE shows A(0)=1. COMMENTS item 1 supplies the positive-index quantifier and both residue cases. Separate frozen README and Lean anchors account for all these parts. The zero-residue converse follows because a square has residue 2, which is distinct from 0. The analytical question in COMMENTS item 2 and the A378581 product-composition entry have separate source coordinates and targets.",
+  "source_digest": "63b294ffe57e150b2e54e7e4172ee7a993ed0a8d9da7b0aceee6256832274423",
+  "target_id": "proposition"
+}

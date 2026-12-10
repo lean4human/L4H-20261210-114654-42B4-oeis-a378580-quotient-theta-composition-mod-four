@@ -24,6 +24,30 @@
           "value": "猜想仅凭下标即可确定每个正次数系数的余数。模四约化后，整个级数等于商复合方程右端的 theta 级数。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant term of A and of theta is one. Multiplication by X makes the inner argument have zero constant coefficient. The residue claim starts at n = 1.",
+        "correspondence": {
+          "conclusion": "At every positive n, a_n is congruent to 2 modulo 4 exactly at squares and congruent to 0 exactly at nonsquares. The first equivalence and distinctness of residues 2 and 0 justify the reverse direction for zero.",
+          "correspondence": "The publication response preserves the decoded manuscript formulas. Lean expresses their integer coefficient, constant term, substitution, square predicate and remainder meanings directly. Pinned generating_unique transfers the claim for generatingSeries to each admissible A.",
+          "definitions": "A is an integer formal power series with coefficients a_n. The inner quotient is X times the formal inverse of A. The right-hand side is theta_3, with coefficients 1 at zero, 2 at positive squares, and 0 elsewhere.",
+          "hypotheses": "The quantified series has constant coefficient one and satisfies the formal quotient composition. The coefficient claims range over strictly positive natural indices.",
+          "reviewer": "site-review-OTeYGOKDPQW-42SZWzemcKacMUrJrI_kUvu1dm2u0E0",
+          "scope": "The target covers the entire positive-index A378580 residue conjecture. COMMENTS item 2 poses the separate analytic convergence-radius question. The product composition of A378581 defines a different series.",
+          "source_statement": "A378580 COMMENTS item 1 states the residue conjecture at every n > 0. The entry name and FORMULA (1) identify A by the quotient equation, and EXAMPLE supplies the normalization."
+        },
+        "dependencies": "Target.lean imports only Mathlib. The candidate solution uses the fixed shared theta coefficient lemma and the quotient module’s generating_unique and hanna_conjecture.",
+        "domains": "The ambient ring is ℤ[[x]], degrees are indexed by ℕ, and squarehood is on the natural index. Both remainder values use modulus 4 over ℤ.",
+        "evidence": {
+          "audit_sha256": "0544c7f3317b6d8d727edc734d9b4de6e87bc66fccf4a3527f9d0444c58ba168",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b69f621194151c11d0e678aa1ca2e101638c04658fb57f16107a49da312ae546"
+        },
+        "nonvacuity": "At the fixed revision, generating_equation exhibits an integer formal series satisfying both premises, and generating_unique identifies every admissible series with it.",
+        "preparer": "site-publication-fc774f078cf97bdde2239edb737f7ae64d7382a0",
+        "reviewer": "site-review-OTeYGOKDPQW-42SZWzemcKacMUrJrI_kUvu1dm2u0E0",
+        "source_sha256": "63b294ffe57e150b2e54e7e4172ee7a993ed0a8d9da7b0aceee6256832274423",
+        "target_digest": "56bba324a06d07aa84538d1607a695843c7ac0df09deb8b3ede86ff78c843817"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "fc774f078cf97bdde2239edb737f7ae64d7382a0",
         "sha256": "63b294ffe57e150b2e54e7e4172ee7a993ed0a8d9da7b0aceee6256832274423"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "56bba324a06d07aa84538d1607a695843c7ac0df09deb8b3ede86ff78c843817"
     }
   }
