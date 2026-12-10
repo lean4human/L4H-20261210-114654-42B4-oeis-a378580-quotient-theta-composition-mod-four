@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114654-42B4-oeis-a378580-quotient-theta-composition-mod-four",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove the following claim for the series $A(x)$ specified below. For every positive integer $n$, $a_n\\equiv 2\\pmod{4}$ if and only if $n$ is a perfect square, and $a_n\\equiv 0\\pmod{4}$ if and only if $n$ is not a perfect square.",
+          "title": "Hanna’s modulo-four conjecture for the quotient-composition series (OEIS A378580)",
+          "value": "The conjecture determines the residue of every positive-degree coefficient using only its index. Modulo four the entire series equals the theta series on the right-hand side of the quotient equation."
+        },
+        "zh": {
+          "statement": "证明或否证下述关于下方所定义级数 $A(x)$ 的断言。对每个正整数 $n$，$a_n\\equiv 2\\pmod{4}$ 当且仅当 $n$ 是完全平方数，且 $a_n\\equiv 0\\pmod{4}$ 当且仅当 $n$ 不是完全平方数。",
+          "title": "Hanna 的商复合级数模四猜想（OEIS A378580）",
+          "value": "猜想仅凭下标即可确定每个正次数系数的余数。模四约化后，整个级数等于商复合方程右端的 theta 级数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A378580, COMMENTS, first item (“Conjecture: for n > 0”). The sequence name and FORMULA (1) give the quotient composition, and EXAMPLE gives the constant term 1.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the residue conjecture in OEIS A378580. The entry credits Dev D. Goyal’s 2026 proof note with resolving the full positive-index claim. The pinned TrureTuring declaration proves both residue biconditionals for the unique normalized integer solution of FORMULA (1).",
+        "revision": "fc774f078cf97bdde2239edb737f7ae64d7382a0",
+        "sha256": "63b294ffe57e150b2e54e7e4172ee7a993ed0a8d9da7b0aceee6256832274423"
+      },
+      "state": "preparing",
+      "target_digest": "56bba324a06d07aa84538d1607a695843c7ac0df09deb8b3ede86ff78c843817"
+    }
+  }
 }
